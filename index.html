@@ -148,7 +148,7 @@ body{background:var(--texture),radial-gradient(ellipse at 50% 5%,#8d3042 0%,#4c1
 /* sigillo che si spezza */
 .seal.s-top{clip-path:polygon(-10% -10%,110% -10%,110% 54%,80% 49%,68% 55%,55% 47%,42% 53%,30% 44%,18% 50%,-10% 46%)}
 .seal.s-bot{clip-path:polygon(-10% 46%,18% 50%,30% 44%,42% 53%,55% 47%,68% 55%,80% 49%,110% 54%,110% 115%,-10% 115%)}
-#env.open .letter{z-index:1}
+#env.open .letter{z-index:2}
 #env.open .seal.s-bot{transform:translateY(3px) rotate(-3deg);opacity:1}
 #env.open .seal.s-top{transform:translateY(-8px);opacity:0}
 .crack{position:absolute;left:50%;top:61%;width:clamp(64px,19vw,90px);aspect-ratio:1;translate:-50% -50%;z-index:4;pointer-events:none;opacity:0}
@@ -164,6 +164,50 @@ body{background:var(--texture),radial-gradient(ellipse at 50% 5%,#8d3042 0%,#4c1
 .envbox{filter:none;will-change:transform}
 .envbox::after{content:"";position:absolute;left:4%;right:4%;bottom:-14%;height:18%;background:radial-gradient(ellipse at 50% 40%,#17050a99,#17050a00 70%);z-index:-1;pointer-events:none}
 .back{box-shadow:inset 0 0 0 1px #fff3,0 1px 2px #1c100b70,0 18px 30px -8px #17050a80}
+
+/* Lettera ricamata: la stessa carta passa dalla busta alla schermata di lettura. */
+body:has(#env:not(.gone)), body:has(#letterStage:not([hidden])){overflow:hidden}
+.letter{isolation:isolate;text-align:center;justify-content:center;gap:0;overflow:hidden;padding:15px 20px;color:#672334;background:var(--texture),radial-gradient(ellipse at 48% 36%,#fffdf6 0%,#f8efdc 75%,#ecdec1 100%);box-shadow:0 6px 20px #4e32274d,inset 0 0 24px #b29a6422;border:1px solid #d4bd8c;}
+.letter::before{inset:7px;border:1px solid #ab884d;box-shadow:inset 0 0 0 3px #f7eedc, inset 0 0 0 4px #bfa16a88;z-index:-1}
+.letter::after{content:"";position:absolute;inset:13px;border:1px dotted #b3905270;pointer-events:none;z-index:-1}
+.letter .letter-corner{position:absolute;width:clamp(34px,10%,58px);height:auto;color:#a88446;pointer-events:none;filter:drop-shadow(0 1px 0 #fff9e6)}
+.letter .tl{top:9px;left:9px}.letter .tr{top:9px;right:9px;transform:scaleX(-1)}.letter .bl{bottom:9px;left:9px;transform:scaleY(-1)}.letter .br{bottom:9px;right:9px;transform:scale(-1)}
+.letter .letter-crest{width:clamp(43px,19%,76px);height:auto;flex:none;color:#a17b3d;display:block;margin:0 auto 2px}
+.letter .letter-kicker{font:600 clamp(7px,2vw,10px)/1.3 Georgia,serif;letter-spacing:.24em;text-transform:uppercase;color:#80602d;margin:0 0 4px}
+.letter .letter-name{font:italic 400 clamp(18px,5.2vw,31px)/1.05 "DM Serif Display",Georgia,serif;margin:0;color:#702438;letter-spacing:-.025em}
+.letter .letter-message{font:400 clamp(9px,2.4vw,14px)/1.3 Georgia,serif;color:#5e3a32;margin:5px 0 0}
+.letter .letter-divider{width:42%;max-width:180px;height:12px;display:block;color:#a88446;flex:none;margin:3px auto}
+.letter .letter-date{font:600 clamp(10px,2.6vw,15px)/1.25 Georgia,serif;margin:0;color:#74263b}
+.letter .letter-place{font:400 clamp(10px,2.6vw,15px)/1.3 Georgia,serif;margin:3px 0 0;color:#5e3a32}
+.letter .letter-degree{display:none}
+#letterStage{position:fixed;inset:0;z-index:7;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;align-items:center;padding:clamp(16px,4vw,36px);gap:18px;background:transparent;color:#fff4e4;pointer-events:none}
+#letterStage[hidden]{display:none}
+#letterStage.ready{background:var(--texture),radial-gradient(ellipse at 50% 36%,#873449 0%,#5a1627 47%,#290b15 100%);pointer-events:auto}
+#letterStage::before{content:"";position:fixed;inset:clamp(10px,3vw,34px);border:1px solid #d5b67436;pointer-events:none;opacity:0}
+#letterStage.ready::before{opacity:1}
+#letterStage .letter{position:relative;inset:auto;flex:none;width:min(100%,500px);height:auto;min-height:0;margin:auto auto 0;padding:clamp(37px,7vw,65px) clamp(22px,6vw,55px);border-radius:2px;box-shadow:0 22px 65px #240913a0,inset 0 0 32px #aa8d5522;transform-origin:center;transition:none;overflow:visible}
+#letterStage .letter::before{inset:12px;box-shadow:inset 0 0 0 4px #f7eedc,inset 0 0 0 5px #bfa16aaa}
+#letterStage .letter::after{inset:20px}
+#letterStage .letter-corner{width:clamp(44px,15%,76px)}
+#letterStage .tl{top:14px;left:14px}#letterStage .tr{top:14px;right:14px}#letterStage .bl{bottom:14px;left:14px}#letterStage .br{bottom:14px;right:14px}
+#letterStage .letter-crest{width:clamp(74px,22%,106px);margin-bottom:13px}
+#letterStage .letter-kicker{font-size:clamp(10px,2.8vw,13px);margin-bottom:12px}
+#letterStage .letter-name{font-size:clamp(32px,8.5vw,53px);line-height:1.04}
+#letterStage .letter-degree{display:block;font:italic 14px/1.35 Georgia,serif;color:#80664a;margin:9px 0 0}
+#letterStage .letter-message{font-size:clamp(16px,4.2vw,20px);line-height:1.5;margin:19px 0 0;max-width:25ch}
+#letterStage .letter-divider{width:52%;height:19px;margin:17px auto 15px}
+#letterStage .letter-date{font-size:clamp(17px,4.5vw,22px);line-height:1.35}
+#letterStage .letter-place{font-size:clamp(16px,4.3vw,20px);margin-top:7px}
+.letter-actions{flex:none;margin:0 auto auto;text-align:center;position:relative;opacity:0;pointer-events:none;transform:translateY(7px);transition:opacity .35s,transform .35s}
+#letterStage.ready .letter-actions{opacity:1;pointer-events:auto;transform:none}
+#letterContinue{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:12px 25px;border:1px solid #e8c98c;background:linear-gradient(115deg,#e9ce95,#c79d55);border-radius:3px;color:#4b1824;font:700 15px/1.2 Georgia,serif;cursor:pointer;box-shadow:0 5px 18px #21070e60}
+#letterContinue:hover{background:#f0d7a4}
+.letter-actions p{font-size:12px;letter-spacing:.04em;color:#e6cda7;margin:8px 0 0}
+@media(max-height:650px){#letterStage{gap:12px}#letterStage .letter{padding-block:34px}#letterStage .letter-crest{width:67px;margin-bottom:8px}#letterStage .letter-message{margin-top:12px}#letterStage .letter-divider{margin:10px auto}#letterStage .letter-kicker{margin-bottom:8px}}
+@media(prefers-reduced-motion:reduce){.letter-actions{transform:none}}
+/* righe bilanciate: niente parole sole a capo */
+.letter p,.letter h2{text-wrap:balance}
+
 </style>
 </head>
 <body>
@@ -171,7 +215,15 @@ body{background:var(--texture),radial-gradient(ellipse at 50% 5%,#8d3042 0%,#4c1
 <button id="env" type="button" aria-label="Apri l'invito">
   <div class="envbox" aria-hidden="true">
     <div class="back"></div>
-    <div class="letter"><small>Un giorno speciale</small><strong>Invito di laurea</strong><span class="letter-code">&lt;invito/&gt;</span></div>
+    <div class="letter" id="openingLetter"><svg class="letter-corner tl" viewBox="0 0 64 64" aria-hidden="true"><path d="M2 62V2H62M6 48V6H48M11 38V11H38" fill="none" stroke="currentColor" stroke-width=".8"/><path d="M12 42C31 33 12 16 26 12C38 8 41 22 32 23C26 24 24 17 30 17M42 12C33 31 16 12 12 26C8 38 22 41 23 32C24 26 17 24 17 30M10 10Q24 29 10 43M10 10Q29 24 43 10" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/><g fill="currentColor"><path d="M14 39Q8 31 13 25Q19 31 14 39M39 14Q31 8 25 13Q31 19 39 14M21 21Q30 18 32 28Q23 30 21 21M7 7L10 15L15 10Z"/><circle cx="48" cy="7" r="1.5"/><circle cx="7" cy="48" r="1.5"/><circle cx="35" cy="35" r="1.4"/></g></svg><svg class="letter-corner tr" viewBox="0 0 64 64" aria-hidden="true"><path d="M2 62V2H62M6 48V6H48M11 38V11H38" fill="none" stroke="currentColor" stroke-width=".8"/><path d="M12 42C31 33 12 16 26 12C38 8 41 22 32 23C26 24 24 17 30 17M42 12C33 31 16 12 12 26C8 38 22 41 23 32C24 26 17 24 17 30M10 10Q24 29 10 43M10 10Q29 24 43 10" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/><g fill="currentColor"><path d="M14 39Q8 31 13 25Q19 31 14 39M39 14Q31 8 25 13Q31 19 39 14M21 21Q30 18 32 28Q23 30 21 21M7 7L10 15L15 10Z"/><circle cx="48" cy="7" r="1.5"/><circle cx="7" cy="48" r="1.5"/><circle cx="35" cy="35" r="1.4"/></g></svg><svg class="letter-corner bl" viewBox="0 0 64 64" aria-hidden="true"><path d="M2 62V2H62M6 48V6H48M11 38V11H38" fill="none" stroke="currentColor" stroke-width=".8"/><path d="M12 42C31 33 12 16 26 12C38 8 41 22 32 23C26 24 24 17 30 17M42 12C33 31 16 12 12 26C8 38 22 41 23 32C24 26 17 24 17 30M10 10Q24 29 10 43M10 10Q29 24 43 10" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/><g fill="currentColor"><path d="M14 39Q8 31 13 25Q19 31 14 39M39 14Q31 8 25 13Q31 19 39 14M21 21Q30 18 32 28Q23 30 21 21M7 7L10 15L15 10Z"/><circle cx="48" cy="7" r="1.5"/><circle cx="7" cy="48" r="1.5"/><circle cx="35" cy="35" r="1.4"/></g></svg><svg class="letter-corner br" viewBox="0 0 64 64" aria-hidden="true"><path d="M2 62V2H62M6 48V6H48M11 38V11H38" fill="none" stroke="currentColor" stroke-width=".8"/><path d="M12 42C31 33 12 16 26 12C38 8 41 22 32 23C26 24 24 17 30 17M42 12C33 31 16 12 12 26C8 38 22 41 23 32C24 26 17 24 17 30M10 10Q24 29 10 43M10 10Q29 24 43 10" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/><g fill="currentColor"><path d="M14 39Q8 31 13 25Q19 31 14 39M39 14Q31 8 25 13Q31 19 39 14M21 21Q30 18 32 28Q23 30 21 21M7 7L10 15L15 10Z"/><circle cx="48" cy="7" r="1.5"/><circle cx="7" cy="48" r="1.5"/><circle cx="35" cy="35" r="1.4"/></g></svg><svg class="letter-crest" viewBox="0 0 112 74" aria-hidden="true"><defs><g id="letterBranch"><path d="M53 69C19 63 8 40 22 13" fill="none" stroke="currentColor" stroke-width="1.4"/><g fill="currentColor" opacity=".88"><path d="M42 66Q22 65 21 52Q34 53 42 66M31 60Q13 56 13 43Q26 47 31 60M22 51Q7 42 11 30Q22 37 22 51M17 39Q6 28 15 18Q21 27 17 39M19 27Q17 12 28 8Q28 19 19 27M32 59Q25 47 34 40Q40 51 32 59M22 47Q19 35 28 29Q33 40 22 47M18 35Q20 23 29 23Q31 32 18 35"/></g></g></defs><use href="#letterBranch"/><use href="#letterBranch" transform="translate(112 0) scale(-1 1)"/><g fill="none" stroke="currentColor"><circle cx="56" cy="34" r="21" stroke-width=".8"/><circle cx="56" cy="34" r="18.5" stroke-width=".6" stroke-dasharray="1 2"/><path d="M49 67l7 4 7-4M53 65l3 6 3-6"/></g><text x="56" y="42" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="24" fill="currentColor">G</text></svg>
+      <p class="letter-kicker">Invito di laurea</p>
+      <h2 class="letter-name" id="letterTitle">Giuseppe Minniti</h2>
+      <p class="letter-degree">Laurea in Ingegneria Informatica</p>
+      <p class="letter-message">Sei invitato alla mia festa di laurea.<br>Ti aspetto per festeggiare&nbsp;insieme!</p>
+      <svg class="letter-divider" viewBox="0 0 180 18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1"><path d="M1 9H70Q79 9 83 4M179 9H110Q101 9 97 4M65 9Q76 16 83 12M115 9Q104 16 97 12"/><path d="M90 2l6 7-6 7-6-7Z"/></g><circle cx="90" cy="9" r="1.8" fill="currentColor"/></svg>
+      <p class="letter-date">Mercoledì 20 gennaio 2027</p>
+      <p class="letter-place">Giulietta al Lago, Como</p>
+    </div>
     <div class="front"><svg viewBox="0 0 440 284" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="paperL" x2="1" y2=".8"><stop stop-color="#e4d3b9"/><stop offset=".5" stop-color="#fff5e3"/><stop offset="1" stop-color="#cbb495"/></linearGradient><linearGradient id="paperR" x2=".2" y2="1"><stop stop-color="#f9efdd"/><stop offset="1" stop-color="#d5bfa2"/></linearGradient><linearGradient id="paperB" x1=".2" y1="0" x2=".7" y2="1"><stop stop-color="#fff7e8"/><stop offset="1" stop-color="#e0cbb0"/></linearGradient><filter id="paperGrain"><feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".12"/></feComponentTransfer><feComposite in2="SourceAlpha" operator="in" result="grain"/><feBlend in="SourceGraphic" in2="grain" mode="multiply"/></filter></defs><g stroke-linejoin="round" filter="url(#paperGrain)"><path d="M0 0 L242 185 0 284Z" fill="url(#paperL)" stroke="#bca78b" stroke-width=".7"/><path d="M440 0 L198 185 440 284Z" fill="url(#paperR)" stroke="#bca78b" stroke-width=".7"/><path d="M0 284 L184 126 Q220 101 256 126 L440 284Z" fill="#9a7e5d" opacity=".20"/><path d="M0 284 L188 135 Q220 111 252 135 L440 284Z" fill="url(#paperB)" stroke="#c6b294" stroke-width=".8"/><path d="M2 282 189 137Q220 114 251 137L438 282" fill="none" stroke="#fffaf0" stroke-opacity=".75" stroke-width="1.2"/></g></svg></div>
     <div class="flap"><svg viewBox="0 0 440 179" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="flapPaper" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#fffaed"/><stop offset=".55" stop-color="#f2e5d0"/><stop offset="1" stop-color="#d7bea0"/></linearGradient></defs><path d="M0 1H440L239 168Q220 186 201 168Z" fill="url(#flapPaper)" stroke="#c4ad90" stroke-width=".7" filter="url(#paperGrain)"/><path d="M9 5 205 163Q220 176 235 163L431 5" fill="none" stroke="#fffaf0" stroke-width="1.2" opacity=".8"/></svg></div>
     <div class="seal"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="wax" cx="33%" cy="24%" r="78%"><stop stop-color="#c75963"/><stop offset=".36" stop-color="#a42c3e"/><stop offset=".8" stop-color="#761020"/><stop offset="1" stop-color="#4d0816"/></radialGradient><radialGradient id="waxInner" cx="32%" cy="22%" r="85%"><stop stop-color="#b33b49"/><stop offset="1" stop-color="#740e21"/></radialGradient><linearGradient id="waxRim" x2=".65" y2="1"><stop stop-color="#e08182"/><stop offset=".48" stop-color="#8d192d"/><stop offset="1" stop-color="#4c0916"/></linearGradient></defs><path d="M49 4C57 2 62 8 69 8S82 12 86 21 97 32 94 42 100 54 94 63 94 77 83 83 69 95 59 94 44 99 34 92 20 94 14 82 3 68 6 57 1 43 7 34 9 20 20 16 32 3 40 7Z" fill="url(#wax)" stroke="#6d1123"/><path d="M13 34Q7 46 12 60M24 15Q37 6 48 10M74 14Q86 22 89 33M85 76Q75 89 62 89" stroke="#e57d7d" stroke-opacity=".52" stroke-width="2.5" stroke-linecap="round" fill="none"/><circle cx="50" cy="50" r="35" fill="#520916" opacity=".65"/><circle cx="50" cy="48" r="33" fill="url(#waxInner)" stroke="url(#waxRim)" stroke-width="3"/><circle cx="50" cy="48" r="27.5" fill="none" stroke="#d16d73" stroke-opacity=".65" stroke-width=".8" stroke-dasharray="1 2.2"/><text x="50" y="66" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="50" fill="#510917" opacity=".9">G</text><text x="49" y="64.5" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="50" fill="#d67b81" stroke="#a33b49" stroke-width=".5">G</text></svg></div>
@@ -182,7 +234,14 @@ body{background:var(--texture),radial-gradient(ellipse at 50% 5%,#8d3042 0%,#4c1
   </div>
 </button>
 
-<main>
+<section id="letterStage" role="dialog" aria-modal="true" aria-labelledby="letterTitle" hidden>
+  <div class="letter-actions">
+    <button id="letterContinue" type="button" disabled>Continua <span aria-hidden="true">→</span></button>
+    <p>Scopri i dettagli e conferma la tua presenza</p>
+  </div>
+</section>
+
+<main inert>
   <article class="card">
     <header class="hero" id="hero">
       <svg id="wreath" viewBox="0 0 320 258" role="img" aria-label="Corona di alloro con tocco di laurea e nastro rosso"><defs>
@@ -265,7 +324,6 @@ body{background:var(--texture),radial-gradient(ellipse at 50% 5%,#8d3042 0%,#4c1
       </div>
       <p class="closed" id="closed" hidden>Le risposte online sono chiuse: se non mi hai ancora risposto, scrivimi direttamente.</p>
     </form>
-    <p class="sig">Ti aspetto per festeggiare insieme!</p>
   </article>
 </main>
 
@@ -278,7 +336,7 @@ body{background:var(--texture),radial-gradient(ellipse at 50% 5%,#8d3042 0%,#4c1
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.js"></script>
 <script>
 {
-  // indirizzo dello script Google che salva le risposte nel foglio e fornisce la canzone
+  // indirizzo dello script Google che salva le risposte nel foglio
   const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwiucinUIiil4fYxKcnhkkPMLyxDFGUycT_wQ6lPl-7gJu_gdEhRWeUHOsavptZSqDi2Q/exec';
   const PARTY = new Date(2027, 0, 20);
   const DEADLINE = new Date(2027, 0, 8, 23, 59, 59);
@@ -497,12 +555,44 @@ body{background:var(--texture),radial-gradient(ellipse at 50% 5%,#8d3042 0%,#4c1
     G.from('.envbox', { y: -60, opacity: 0, rotation: -6, duration: 1.2, ease: 'power3.out' });
     G.from('.envtxt > *', { y: 20, opacity: 0, stagger: .15, duration: .6, delay: .5 });
   }
-  $('env').addEventListener('click', () => {
-    const env = $('env');
-    if (env.classList.contains('open') || env.dataset.go) return;
+  const env = $('env'), letterStage = $('letterStage'), openingLetter = $('openingLetter');
+  const mainPage = document.querySelector('main');
+  let opening = false, advancing = false;
+  function showReadingLetter() {
+    const first = openingLetter.getBoundingClientRect();
+    if (G) G.set(openingLetter, { clearProps: 'all' });
+    letterStage.hidden = false;
+    letterStage.prepend(openingLetter);
+    const last = openingLetter.getBoundingClientRect();
+    const finish = () => {
+      env.classList.add('gone');
+      env.setAttribute('aria-hidden', 'true');
+      letterStage.classList.add('ready');
+      $('letterContinue').disabled = false;
+      $('letterContinue').focus({ preventScroll: true });
+    };
+    if (reduce) { finish(); return; }
+    const dx = first.left + first.width / 2 - last.left - last.width / 2;
+    const dy = first.top + first.height / 2 - last.top - last.height / 2;
+    const sx = first.width / last.width, sy = first.height / last.height;
+    if (G) {
+      G.fromTo(openingLetter, { x: dx, y: dy, scaleX: sx, scaleY: sy },
+        { x: 0, y: 0, scaleX: 1, scaleY: 1, duration: .85, ease: 'power3.inOut', clearProps: 'transform', onComplete: finish });
+      G.to(envbox, { y: '40vh', rotation: 5, opacity: 0, duration: .65, ease: 'power2.in' });
+      G.to('.envtxt', { opacity: 0, duration: .25 });
+    } else if (openingLetter.animate) {
+      openingLetter.animate([{ transform: `translate(${dx}px,${dy}px) scale(${sx},${sy})` }, { transform: 'none' }], { duration: 700, easing: 'cubic-bezier(.22,.8,.25,1)' }).onfinish = finish;
+      envbox.animate([{ opacity: 1 }, { opacity: 0, transform: 'translateY(35vh)' }], { duration: 600, fill: 'forwards' });
+      env.querySelector('.envtxt').style.opacity = '0';
+    } else { finish(); }
+  }
+  env.addEventListener('click', () => {
+    if (opening) return;
+    opening = true;
+    env.setAttribute('aria-disabled', 'true');
+    env.style.cursor = 'default';
     startMusic();
     if (G) {
-      env.dataset.go = '1';
       idle && idle.kill();
       G.to('.envbox', { x: 0, y: 0, rotation: 0, duration: .25, ease: 'power2.out' });
       const tl = G.timeline();
@@ -523,19 +613,36 @@ body{background:var(--texture),radial-gradient(ellipse at 50% 5%,#8d3042 0%,#4c1
         .to(sealT, { rotateX: 180, duration: .65, ease: 'power2.inOut' }, '<')
         .set(sealT, { opacity: 0 }, '<.3')
         .set('.flap', { zIndex: 0 })
-        .set('.letter', { zIndex: 1 })
-        .to('.letter', { yPercent: -62, duration: .7, ease: 'back.out(1.7)' })
+        .set(openingLetter, { zIndex: 2 })
+        .to(openingLetter, { yPercent: -62, duration: .7, ease: 'power2.out' })
         .to('.envtxt', { opacity: 0, y: 20, duration: .3 }, '<')
-        .to('.envbox', { y: '45vh', rotation: 6, opacity: 0, duration: .7, ease: 'power2.in' }, '+=.35')
-        .to('.letter', { scale: 1.6, duration: .7, ease: 'power2.in' }, '<')
-        .to(env, { autoAlpha: 0, duration: .5 }, '-=.35')
-        .add(() => { env.classList.add('gone'); $('hero').classList.add('on'); burst(); setTimeout(typeIt, 900); countUp(); })
-        .from('.card', { y: 90, scale: .94, opacity: 0, duration: .9, ease: 'power3.out' }, '<')
-        .from('.card > *', { y: 26, opacity: 0, stagger: .12, duration: .55, ease: 'power2.out', clearProps: 'all' }, '-=.5');
+        .add(showReadingLetter);
       return;
     }
     env.classList.add('open');
-    setTimeout(() => { env.classList.add('gone'); $('hero').classList.add('on'); burst(); setTimeout(typeIt, 900); }, reduce ? 0 : 1500);
+    setTimeout(showReadingLetter, reduce ? 0 : 1500);
+  });
+  $('letterContinue').addEventListener('click', () => {
+    if (advancing || !letterStage.classList.contains('ready')) return;
+    advancing = true;
+    const revealMain = () => {
+      letterStage.hidden = true;
+      mainPage.inert = false;
+      window.scrollTo(0, 0);
+      $('hero').classList.add('on');
+      burst();
+      setTimeout(typeIt, reduce ? 0 : 900);
+      countUp();
+      const heading = $('hero').querySelector('h1');
+      heading.setAttribute('tabindex', '-1');
+      heading.focus({ preventScroll: true });
+      if (G) {
+        G.from('.card', { y: 90, scale: .94, opacity: 0, duration: .9, ease: 'power3.out', clearProps: 'all' });
+        G.from('.card > *', { y: 26, opacity: 0, stagger: .12, duration: .55, ease: 'power2.out', clearProps: 'all' });
+      }
+    };
+    if (G) G.to(letterStage, { opacity: 0, duration: .45, onComplete: revealMain });
+    else revealMain();
   });
 }
 </script>
