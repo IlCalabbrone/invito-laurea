@@ -399,7 +399,7 @@ body{background:var(--texture),radial-gradient(ellipse at 50% 5%,#8d3042 0%,#4c1
     if (!raf) cx2.clearRect(0, 0, cv.width, cv.height);
   }
 
-  // musica: la canzone su Google Drive, passata dallo script
+  // musica: la canzone è un file nel repository GitHub
   // Il tocco sulla busta "sblocca" l'audio (serve su iPhone); se la canzone non è ancora scaricata, parte appena arriva.
   const SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
   const song = new Audio();
@@ -418,16 +418,11 @@ body{background:var(--texture),radial-gradient(ellipse at 50% 5%,#8d3042 0%,#4c1
     if (song.src !== songUrl) song.src = songUrl;
     song.play().catch(() => {});
   }
-  fetch(SCRIPT_URL + '?azione=musica')
-    .then(r => r.json())
-    .then(r => {
-      if (!r || !r.data) { $('music').hidden = true; return; }
-      const bin = atob(r.data), u8 = new Uint8Array(bin.length);
-      for (let k = 0; k < bin.length; k++) u8[k] = bin.charCodeAt(k);
-      songUrl = URL.createObjectURL(new Blob([u8], { type: r.type || 'audio/mp4' }));
-      playSong();
-    })
-    .catch(() => { $('music').hidden = true; });
+  // la canzone sta nel repository accanto a questa pagina: parte in streaming, senza attese
+  const SONG_FILE = 'musica-laurea_D2rRlvg9.m4a';
+  songUrl = new URL(SONG_FILE, location.href).href;
+  song.src = songUrl;
+  song.addEventListener('error', () => { if (song.src === songUrl) { $('music').hidden = true; } });
   // volume della canzone: 1 = pieno, 0.4 = 40%. Passa da Web Audio così vale anche su iPhone.
   const VOLUME = 0.4;
   let actx = null;
