@@ -104,7 +104,7 @@ textarea{min-height:84px;resize:vertical}
 .thanks{display:none;margin-top:16px;padding:14px 16px;border-radius:14px;background:light-dark(#eaf7ee,#13261a);color:light-dark(#145c2e,#9be3b2);font-weight:700;text-align:center}
 .thanks.show{display:block}
 .closed{padding:14px 16px;border-radius:14px;background:var(--field);border:1.5px solid var(--line);font-weight:700}
-.pianob{width:100%;max-width:620px;margin:22px auto 0;padding:0 12px;text-align:center;font-size:13.5px;line-height:1.55;color:#f6ece9;opacity:.72}
+.pianob{margin:0 22px;padding:16px 0 24px;border-top:1px solid var(--line);text-align:center;font-size:13.5px;line-height:1.55;color:var(--soft)}
 .pianob p{margin:0}
 .pianob .iban{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:4px;font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;user-select:all;-webkit-user-select:all}
 .pianob button{font:inherit;font-family:"Nunito Sans",system-ui,sans-serif;font-size:12px;letter-spacing:0;padding:2px 10px;border-radius:99px;border:1px solid currentColor;background:none;color:inherit;cursor:pointer;user-select:none;-webkit-user-select:none}
@@ -328,12 +328,12 @@ body:has(#env:not(.gone)), body:has(#letterStage:not([hidden])){overflow:hidden}
       </div>
       <p class="closed" id="closed" hidden>Le risposte online sono chiuse: se non mi hai ancora risposto, scrivimi direttamente.</p>
     </form>
+    <footer class="pianob">
+      <p>Male che vada, c'è sempre il piano&nbsp;B 😉</p>
+      <p class="iban"><span id="iban">IT94 K033 8501 6011 0000 0664 740</span> <button type="button" id="copiaIban">copia</button></p>
+      <p>intestato a Giuseppe Minniti</p>
+    </footer>
   </article>
-  <footer class="pianob">
-    <p>Male che vada, c'è sempre il piano&nbsp;B 😉</p>
-    <p class="iban"><span id="iban">IT94 K033 8501 6011 0000 0664 740</span> <button type="button" id="copiaIban">copia</button></p>
-    <p>intestato a Giuseppe Minniti</p>
-  </footer>
 </main>
 
 <button id="music" type="button" aria-pressed="false" aria-label="Musica">
